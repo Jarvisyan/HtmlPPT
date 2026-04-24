@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "meta": {
+    "report_id": "starter_deck",
+    "title": "HTML 汇报模板",
+    "subtitle": "用结构化 JSON 管理内容，用网页完成展示和编辑",
+    "language": "zh-CN",
+    "rendering_mode": "long_page_sections",
+    "numbering_style": "page_labels_only",
+    "design_principles": [
+      "one_key_point_per_module",
+      "visuals_support_claims",
+      "modular_and_editable"
+    ]
+  },
+  "display": {
+    "prefer_visuals_over_text": true,
+    "use_placeholders_when_image_missing": true,
+    "allow_inline_editing": true,
+    "allow_image_replacement": true
+  },
+  "modules": [
+    {
+      "id": "opening_structure",
+      "label": "Page 1",
+      "nav_title": "汇报主线",
+      "title": "这次汇报先确定一条主线",
+      "question": "这次汇报最希望推进什么判断？",
+      "takeaway": "先把汇报压缩成一句话：这次不是罗列工作量，而是让听众理解一个判断如何被证据支持、如何引出下一步动作。",
+      "layout": {
+        "type": "text_points",
+        "emphasis": "main_thread"
+      },
+      "brief_points": [
+        "主线：这次汇报要回答的核心问题",
+        "证据：最能支撑主线的两个具体结果",
+        "动作：汇报结束后希望推进的下一步"
+      ],
+      "body": [
+        {
+          "type": "paragraph",
+          "content": "使用这份模板时，先把标题改成结论句，再把右侧主句写成对这个结论的解释。不要先堆材料，先决定听众应该带走什么判断。"
+        }
+      ],
+      "formulas": [],
+      "visuals": []
+    },
+    {
+      "id": "evidence_page",
+      "label": "Page 2",
+      "nav_title": "关键证据",
+      "title": "每一页只让一张图支撑一个判断",
+      "question": "这张图或这组结果证明了什么？",
+      "takeaway": "图文页的目标不是展示所有细节，而是用最关键的结果支撑一个清楚判断；更多解释可以放进下方详细讲稿。",
+      "layout": {
+        "type": "image_text",
+        "emphasis": "evidence"
+      },
+      "brief_points": [
+        "先描述图中最显眼的变化或对比",
+        "再解释这个变化为什么改变当前判断"
+      ],
+      "body": [
+        {
+          "type": "paragraph",
+          "content": "替换左侧图框后，右侧只保留听众看图时最需要抓住的两三句话。实验设置、额外解释和备选说法可以放在这里，汇报时按需展开。"
+        }
+      ],
+      "formulas": [],
+      "visuals": [
+        {
+          "id": "evidence_visual",
+          "slot": "main",
+          "mode": "placeholder",
+          "kind": "image_placeholder",
+          "status": "planned",
+          "placeholder_text": "双击上传关键图，或在编辑页按 Ctrl+V 粘贴图片",
+          "note": ""
+        }
+      ]
+    }
+  ]
+}

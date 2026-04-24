@@ -1,0 +1,220 @@
+version: 1
+
+editor:
+  name: html_report_editor
+  save_target: content/report.json 或 content/reports.json 中当前 report.file
+  report_index: content/reports.json
+  supports_inline_editing: true
+  supports_report_switching: true
+  supports_report_creation: true
+  supports_module_reorder: true
+  supports_add_remove_module: true
+  supports_image_upload: true
+  supports_placeholder_toggle: true
+  supports_formula_editing: true
+  autosave_mode: auto_save_with_rollback
+
+global_fields:
+  - path: meta.title
+    label: Report Title
+    type: text
+    required: true
+  - path: meta.subtitle
+    label: Report Subtitle
+    type: textarea
+    required: false
+  - path: meta.rendering_mode
+    label: Rendering Mode
+    type: select
+    options:
+      - long_page_sections
+      - slide_like_sections
+    required: true
+  - path: display.prefer_visuals_over_text
+    label: Prefer Visuals
+    type: boolean
+    required: true
+  - path: display.use_placeholders_when_image_missing
+    label: Use Placeholders
+    type: boolean
+    required: true
+
+module_fields:
+  - key: label
+    label: Module Label
+    type: text
+    required: true
+  - key: nav_title
+    label: Navigation Title
+    type: text
+    required: true
+  - key: title
+    label: Module Title
+    type: text
+    required: true
+  - key: question
+    label: Core Question
+    type: text
+    required: true
+  - key: takeaway
+    label: Takeaway
+    type: textarea
+    required: true
+  - key: layout.type
+    label: Layout Type
+    type: select
+    options:
+      - hero_two_cards
+      - progress_board
+      - formula_plus_structure
+      - dataflow_with_result
+      - theorem_bridge
+      - action_checklist
+      - contrast_panel
+      - method_map
+      - comparison_matrix
+      - summary_card
+    required: true
+  - key: layout.emphasis
+    label: Layout Emphasis
+    type: text
+    required: false
+
+body_block_fields:
+  - key: type
+    label: Block Type
+    type: select
+    options:
+      - paragraph
+      - emphasis
+      - quote
+    required: true
+  - key: content
+    label: Block Content
+    type: textarea
+    required: true
+
+formula_fields:
+  - key: id
+    label: Formula Id
+    type: text
+    required: true
+  - key: role
+    label: Formula Role
+    type: select
+    options:
+      - core
+      - support
+      - note
+    required: true
+  - key: caption
+    label: Formula Caption
+    type: text
+    required: false
+  - key: latex
+    label: LaTeX
+    type: latex
+    required: true
+
+visual_fields:
+  - key: id
+    label: Visual Id
+    type: text
+    required: true
+  - key: slot
+    label: Visual Slot
+    type: select
+    options:
+      - main
+      - aside
+      - background
+    required: true
+  - key: mode
+    label: Visual Mode
+    type: select
+    options:
+      - html_auto
+      - external_image
+      - placeholder
+    required: true
+  - key: kind
+    label: Visual Kind
+    type: text
+    required: true
+  - key: status
+    label: Visual Status
+    type: select
+    options:
+      - planned
+      - ready
+      - hidden
+    required: true
+  - key: asset_path
+    label: Image Path
+    type: image_path
+    required: false
+  - key: alt_text
+    label: Alt Text
+    type: text
+    required: false
+  - key: caption
+    label: Image Caption
+    type: textarea
+    required: false
+  - key: placeholder_text
+    label: Placeholder Text
+    type: text
+    required: false
+  - key: note
+    label: Render Note
+    type: textarea
+    required: false
+
+editor_actions:
+  - id: edit_text_inline
+    label: Edit Text Inline
+  - id: edit_takeaway
+    label: Edit Takeaway
+  - id: add_body_block
+    label: Add Body Block
+  - id: remove_body_block
+    label: Remove Body Block
+  - id: add_formula
+    label: Add Formula
+  - id: remove_formula
+    label: Remove Formula
+  - id: upload_image
+    label: Upload Image
+  - id: replace_image
+    label: Replace Image
+  - id: toggle_placeholder
+    label: Toggle Placeholder
+  - id: reorder_modules
+    label: Reorder Modules
+  - id: duplicate_module
+    label: Duplicate Module
+  - id: hide_module
+    label: Hide Module
+
+recommended_ui:
+  left_panel:
+    - module_list
+    - reorder_handle
+    - visibility_toggle
+  center_panel:
+    - live_preview
+    - inline_text_editing
+    - formula_preview
+  right_panel:
+    - field_inspector
+    - image_slot_editor
+    - layout_selector
+    - autosave_status
+    - rollback_controls
+
+save_rules:
+  - Render HTML from report.json instead of hard-coding report content into HTML files.
+  - Keep report.yaml as a human-readable design draft; use report.json as the runtime editable source.
+  - Keep image assets outside report.json; only store asset paths in the JSON.
+  - Use placeholders whenever a visual slot is required but the final image is not ready.
+  - Preserve module ids when reordering so later links and editor states remain stable.
